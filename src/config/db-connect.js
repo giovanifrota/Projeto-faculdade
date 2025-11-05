@@ -1,7 +1,10 @@
 import mongoose from "mongoose";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 async function conectaBancoDeDados() {
-    mongoose.connect("mongodb+srv://projeto:projeto123@cluster0.nwawym6.mongodb.net/?appName=Cluster0");
+    mongoose.connect(process.env.MONGODB_URI);
 
     return mongoose.connection;
 }
